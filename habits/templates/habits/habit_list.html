@@ -1,20 +1,40 @@
 {% extends "habits/base.html" %}
 {% load static %}
+
 {% block content %}
   <div class="topbar">
     <a class="btn" href="{% url 'habits:habit_create' %}">+ Add Habit</a>
   </div>
 
-  {% if habits %}
+  {# 🔔 Show today's upcoming reminders #}
+  {% if upcoming_reminders %}
+    <div class="reminder-section">
+      <h2>⏰ Upcoming Reminders</h2>
+      <ul>
+        {% for habit in upcoming_reminders %}
+          <li>🌱 {{ habit.name }} — <strong>{{ habit.reminder_time|time:"H:i" }}</strong></li>
+        {% endfor %}
+      </ul>
+    </div>
+  {% endif %}
+
+  {% if habit_data %}
     <ul class="habit-list">
-      {% for habit in habits %}
+      {% for item in habit_data %}
         <li class="habit-card">
           <div class="habit-left">
-            <h3>{{ habit.name }}</h3>
-            <div class="streak">🔥 Streak: <strong>{{ habit.current_streak }}</strong></div>
+            <h3>{{ item.plant }} {{ item.habit.name }}</h3>
+            <div class="streak">🔥 Streak: <strong>{{ item.streak }}</strong></div>
+
+            {# ⏰ Show reminder time for each habit #}
+            {% if item.habit.reminder_time %}
+              <div class="reminder-time">
+                ⏰ <small>Reminds at {{ item.habit.reminder_time|time:"H:i" }}</small>
+              </div>
+            {% endif %}
 
             <div class="week-row">
-              {% for d, done in habit.get_weekly_status %}
+              {% for d, done in item.habit.get_weekly_status %}
                 <div class="day {% if done %}done{% endif %}" title="{{ d|date:'M d, Y' }}">
                   {{ d|date:"D" }}<br>{{ d|date:"j" }}
                 </div>
@@ -23,16 +43,16 @@
           </div>
 
           <div class="habit-right">
-            <form method="post" action="{% url 'habits:habit_toggle_log' habit.pk %}">
+            <form method="post" action="{% url 'habits:habit_toggle_log' item.habit.pk %}">
               {% csrf_token %}
-              {% if habit.id in done_today_ids %}
+              {% if item.done_today %}
                 <button class="btn-alt" type="submit">Unmark today</button>
               {% else %}
                 <button class="btn" type="submit">Mark done today ✅</button>
               {% endif %}
             </form>
 
-            <form method="post" action="{% url 'habits:habit_delete' habit.pk %}">
+            <form method="post" action="{% url 'habits:habit_delete' item.habit.pk %}">
               {% csrf_token %}
               <button class="danger" type="submit">Delete</button>
             </form>

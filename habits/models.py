@@ -5,6 +5,7 @@ from datetime import date, timedelta
 class Habit(models.Model):
     name = models.CharField(max_length=200)
     created_at = models.DateTimeField(auto_now_add=True)
+    reminder_time = models.TimeField(null=True, blank=True)
     
     @property
     def current_streak(self):
