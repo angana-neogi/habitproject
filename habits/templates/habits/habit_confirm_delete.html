@@ -1,0 +1,9 @@
+{% extends "habits/base.html" %}
+{% block content %}
+  <h2>Delete Habit</h2>
+  <p>Delete "{{ habit.name }}"?</p>
+  <form method="post">{% csrf_token %}
+    <button class="danger" type="submit">Yes, delete</button>
+    <a href="{% url 'habits:habit_list' %}">Cancel</a>
+  </form>
+{% endblock %}

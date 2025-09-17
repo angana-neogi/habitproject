@@ -1,0 +1,46 @@
+{% extends "habits/base.html" %}
+{% load static %}
+{% block content %}
+  <div class="topbar">
+    <a class="btn" href="{% url 'habits:habit_create' %}">+ Add Habit</a>
+  </div>
+
+  {% if habits %}
+    <ul class="habit-list">
+      {% for habit in habits %}
+        <li class="habit-card">
+          <div class="habit-left">
+            <h3>{{ habit.name }}</h3>
+            <div class="streak">🔥 Streak: <strong>{{ habit.current_streak }}</strong></div>
+
+            <div class="week-row">
+              {% for d, done in habit.get_weekly_status %}
+                <div class="day {% if done %}done{% endif %}" title="{{ d|date:'M d, Y' }}">
+                  {{ d|date:"D" }}<br>{{ d|date:"j" }}
+                </div>
+              {% endfor %}
+            </div>
+          </div>
+
+          <div class="habit-right">
+            <form method="post" action="{% url 'habits:habit_toggle_log' habit.pk %}">
+              {% csrf_token %}
+              {% if habit.id in done_today_ids %}
+                <button class="btn-alt" type="submit">Unmark today</button>
+              {% else %}
+                <button class="btn" type="submit">Mark done today ✅</button>
+              {% endif %}
+            </form>
+
+            <form method="post" action="{% url 'habits:habit_delete' habit.pk %}">
+              {% csrf_token %}
+              <button class="danger" type="submit">Delete</button>
+            </form>
+          </div>
+        </li>
+      {% endfor %}
+    </ul>
+  {% else %}
+    <p>No habits yet. Click “+ Add Habit”.</p>
+  {% endif %}
+{% endblock %}

@@ -1,0 +1,134 @@
+/* === Global Styles === */
+body {
+    font-family: "Comic Neue", "Poppins", cursive;
+    background: #f6e4d3; /* ☕ warm beige background */
+    color: #3e2c1c; /* deep brown text */
+    margin: 0;
+    padding: 20px;
+}
+
+/* Remove underline everywhere */
+a {
+    text-decoration: none;
+    color: inherit;
+}
+
+/* === Container === */
+.container {
+    max-width: 900px;
+    margin: 0 auto;
+    text-align: left;
+}
+
+/* === Header / Title === */
+header h1 a {
+    font-family: "Times New Roman", Times, serif;
+    font-weight: bold;
+    font-size: 2.2rem;
+    color: #1a1817; /* dark coffee brown */
+    text-decoration: none;
+}
+
+/* === Topbar Buttons === */
+.topbar {
+    margin: 12px 0;
+}
+
+.btn, .btn-alt, .danger {
+    padding: 8px 12px;
+    border-radius: 20px;
+    border: none;
+    cursor: pointer;
+    font-weight: bold;
+    transition: 0.2s ease-in-out;
+    font-size: 0.95em;
+}
+
+/* ☕ Main Button */
+.btn {
+    background: #d2b48c; /* tan (like coffee with milk) */
+    color: #3e2c1c;
+}
+.btn:hover {
+    background: #b89268;
+    color: white;
+}
+
+/* ☕ Alternate Button */
+.btn-alt {
+    background: #ede0d4; /* light beige */
+    color: #7b4b2a;
+}
+.btn-alt:hover {
+    background: #e6ccb2; /* warm caramel */
+}
+
+/* ☕ Danger Button */
+.danger {
+    background: #9c6644; /* sienna brown */
+    color: white;
+}
+
+/* === Habit List === */
+.habit-list {
+    list-style: none;
+    padding: 0;
+    margin: 0;
+}
+
+.habit-card {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    background: #f5ebdf; /* creamy card */
+    padding: 16px;
+    margin: 12px 0;
+    border-radius: 20px;
+    box-shadow: 0 1px 5px rgba(124, 93, 70, 0.15);
+    width: 95%;
+    max-width: 900px;
+    margin-left: 0;
+    margin-right: auto;
+}
+
+.habit-card:hover {
+    transform: scale(1.02);
+    background-color: #e7d4c3;
+}
+
+.habit-left {
+    max-width: 70%;
+    text-align: left;
+}
+
+.streak {
+    margin-top: 6px;
+    color: #7b4b2a;
+    font-weight: bold;
+}
+
+/* === Weekly Row === */
+.week-row {
+    display: flex;
+    gap: 6px;
+    margin-top: 8px;
+    justify-content: center;
+}
+
+.day {
+    width: 46px;
+    text-align: center;
+    padding: 6px;
+    border-radius: 50%;
+    background: #e6ccb2; /* light caramel */
+    font-size: 12px;
+    color: #3e2c1c;
+    transition: 0.2s ease-in-out;
+}
+
+.day.done {
+    background: #a97458; /* darker coffee brown */
+    color: white;
+    font-weight: bold;
+    transform: scale(1.05);
+}

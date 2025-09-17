@@ -1,0 +1,17 @@
+{% load static %}
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <title>Habit Tracker</title>
+  <link rel="stylesheet" href="{% static 'habits/styles.css' %}">
+</head>
+<body>
+  <div class="container">
+    <header>
+      <h1><a href="{% url 'habits:habit_list' %}">Habit Tracker</a></h1>
+    </header>
+    <main>{% block content %}{% endblock %}</main>
+  </div>
+</body>
+</html>
